@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Độc chất — Hành trình của một chất độc</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background: #f0f9ff;
+  }
+  a { color: #0e7490; overflow-wrap: anywhere; word-break: break-word; }
+  .page { max-width: 760px; width: 100%; margin: 0 auto; padding: 16px; }
+  header { background: #0e7490; color: #ffffff; border-radius: 12px; padding: 24px 20px; }
+  header .course { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 8px; }
+  header h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 8px; }
+  header p { margin: 0; color: #ecfeff; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+  .summary .item {
+    background: #ffffff; border: 1px solid #bae6fd; border-left: 4px solid #0e7490;
+    border-radius: 8px; padding: 12px 14px; font-size: 0.95rem; min-width: 0;
+  }
+  .hint { background: #ecfeff; border: 1px solid #67e8f9; border-radius: 8px; padding: 12px 14px; margin: 0 0 20px; }
+  h2 { font-size: 1.25rem; color: #155e75; margin: 24px 0 12px; }
+  .journey { list-style: none; margin: 0; padding: 0 0 0 4px; }
+  .journey li { position: relative; padding: 0 0 16px 56px; min-width: 0; }
+  .journey li::before {
+    content: ""; position: absolute; left: 19px; top: 44px; bottom: 0;
+    width: 3px; background: #67e8f9;
+  }
+  .journey li:last-child::before { display: none; }
+  .station {
+    display: block; width: 100%; max-width: 100%; text-align: left;
+    background: #ffffff; border: 2px solid #0e7490; border-radius: 12px;
+    padding: 14px 16px; cursor: pointer; font: inherit; color: inherit;
+  }
+  .station:hover, .station:focus-visible { background: #ecfeff; outline: 3px solid #22d3ee; outline-offset: 2px; }
+  .station[aria-expanded="true"] { background: #cffafe; border-color: #155e75; }
+  .station .num {
+    position: absolute; left: 0; top: 12px; width: 42px; height: 42px; border-radius: 50%;
+    background: #0e7490; color: #ffffff; font-weight: 700; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .station .name { display: block; font-weight: 700; font-size: 1.05rem; color: #155e75; }
+  .station .periods { display: block; font-size: 0.9rem; color: #475569; margin-top: 2px; }
+  .destination {
+    background: #155e75; color: #ffffff; border-radius: 12px; padding: 16px;
+    position: relative; margin: 0 0 0 56px; min-width: 0;
+  }
+  .destination .num {
+    position: absolute; left: -56px; top: 14px; width: 42px; height: 42px; border-radius: 50%;
+    background: #155e75; color: #ffffff; font-weight: 700; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;
+  }
+  .destination .name { display: block; font-weight: 700; font-size: 1.05rem; }
+  .destination .detail { display: block; font-size: 0.95rem; color: #ecfeff; margin-top: 2px; }
+  .detail-panel {
+    background: #ffffff; border: 2px solid #0e7490; border-radius: 12px;
+    padding: 20px; margin: 24px 0; min-width: 0;
+  }
+  .detail-panel h2 { margin-top: 0; }
+  .detail-panel .meta { margin: 0 0 8px; }
+  .detail-panel .meta strong { color: #155e75; }
+  .detail-panel ul { margin: 8px 0; padding-left: 20px; }
+  .detail-panel li { margin: 4px 0; }
+  .links { list-style: none; padding: 0; margin: 12px 0 0; }
+  .links li { margin: 8px 0; }
+  .links a { font-weight: 600; }
+  footer { font-size: 0.9rem; color: #475569; margin: 24px 0 8px; }
+  @media (max-width: 480px) {
+    .page { padding: 12px; }
+    header h1 { font-size: 1.4rem; }
+    .summary { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="course">Độc chất</p>
+    <h1>Hành trình của một chất độc</h1>
+    <p>Đi theo hành trình của một chất độc từ lúc xâm nhập cơ thể đến khi được phân lập, kiểm nghiệm và xử trí.</p>
+  </header>
+
+  <section class="summary" aria-label="Tóm tắt học phần">
+    <div class="item">2 tín chỉ (2 lý thuyết + 0 thực hành)</div>
+    <div class="item">30 tiết lý thuyết, 60 giờ tự học</div>
+    <div class="item">Đánh giá: Chuyên cần 5, Kiểm tra giữa học phần 30, Thi kết thúc học phần 65</div>
+    <div class="item">Thi cuối: 80 câu trắc nghiệm, 65 phút</div>
+  </section>
+
+  <p class="hint">Hãy bấm vào từng chặng để xem mục tiêu, hoạt động và bài tập của chặng đó.</p>
+
+  <h2>Các chặng của hành trình</h2>
+  <ol class="journey" id="journey">
+    <li><button type="button" class="station" data-station="1" aria-expanded="true"><span class="num">1</span><span class="name">Đại cương về độc chất</span><span class="periods">3,5 tiết</span></button></li>
+    <li><button type="button" class="station" data-station="2" aria-expanded="false"><span class="num">2</span><span class="name">Phương pháp phân tích chất độc</span><span class="periods">4 tiết</span></button></li>
+    <li><button type="button" class="station" data-station="3" aria-expanded="false"><span class="num">3</span><span class="name">Chất độc khí</span><span class="periods">6 tiết (gộp với Chương 4)</span></button></li>
+    <li><button type="button" class="station" data-station="4" aria-expanded="false"><span class="num">4</span><span class="name">Chất độc vô cơ</span><span class="periods">6 tiết (gộp với Chương 3)</span></button></li>
+    <li><button type="button" class="station" data-station="5" aria-expanded="false"><span class="num">5</span><span class="name">Chất độc hữu cơ</span><span class="periods">6 tiết (gộp với Chương 6, 7)</span></button></li>
+    <li><button type="button" class="station" data-station="6" aria-expanded="false"><span class="num">6</span><span class="name">Acid barbituric và các barbiturat</span><span class="periods">6 tiết (gộp với Chương 5, 7)</span></button></li>
+    <li><button type="button" class="station" data-station="7" aria-expanded="false"><span class="num">7</span><span class="name">Chất hữu cơ chiết ở môi trường kiềm</span><span class="periods">6 tiết (gộp với Chương 5, 6)</span></button></li>
+    <li><button type="button" class="station" data-station="8" aria-expanded="false"><span class="num">8</span><span class="name">Thuốc bảo vệ thực vật</span><span class="periods">6 tiết</span></button></li>
+  </ol>
+
+  <section class="detail-panel" id="detail" aria-live="polite" aria-label="Chi tiết chặng"></section>
+
+  <div class="destination" id="destination">
+    <span class="num">9</span>
+    <span class="name">Thi kết thúc học phần</span>
+    <span class="detail">80 câu trắc nghiệm, 65 phút, 65% điểm học phần.</span>
+  </div>
+
+  <footer>Hoàn thành cả 8 chặng để đến đích: thi kết thúc học phần.</footer>
+</div>
+
+<script>
+var STATIONS = [
+  { n: 1, name: "Đại cương về độc chất", periods: "3,5 tiết", clos: "CĐRHP1, 2, 3",
+    highlight: "Nắm khung độc động học (hấp thu, phân bố, chuyển hóa, thải trừ) và cách phân loại chất độc." },
+  { n: 2, name: "Phương pháp phân tích chất độc", periods: "4 tiết", clos: "CĐRHP1, 2",
+    highlight: "Các giai đoạn phân tích và phương pháp phân lập chất độc vô cơ, hữu cơ." },
+  { n: 3, name: "Chất độc khí", periods: "6 tiết (gộp với Chương 4)", clos: "CĐRHP1, 2, 3",
+    highlight: "Carbon monoxyd và nitrogen oxyd: cơ chế gây độc, triệu chứng, xử trí và kiểm nghiệm." },
+  { n: 4, name: "Chất độc vô cơ", periods: "6 tiết (gộp với Chương 3)", clos: "CĐRHP1, 2, 3",
+    highlight: "Chì, arsen, thủy ngân và các acid, kiềm mạnh." },
+  { n: 5, name: "Chất độc hữu cơ", periods: "6 tiết (gộp với Chương 6, 7)", clos: "CĐRHP1, 2, 3",
+    highlight: "HCN và dẫn xuất cyanid, ethanol, methanol và chất độc phân lập ở môi trường acid." },
+  { n: 6, name: "Acid barbituric và các barbiturat", periods: "6 tiết (gộp với Chương 5, 7)", clos: "CĐRHP1, 2, 3",
+    highlight: "Phân lập ở môi trường acid, nhận diện và kiểm nghiệm các barbiturat." },
+  { n: 7, name: "Chất hữu cơ chiết ở môi trường kiềm", periods: "6 tiết (gộp với Chương 5, 6)", clos: "CĐRHP1, 2, 3",
+    highlight: "Các alkaloid và chất ma túy nhóm opioid phân lập bằng chiết ở môi trường kiềm." },
+  { n: 8, name: "Thuốc bảo vệ thực vật", periods: "6 tiết", clos: "CĐRHP1, 2, 3",
+    highlight: "Nhóm clor hữu cơ, phospho hữu cơ, carbamat và thuốc diệt cỏ." }
+];
+
+function activitiesHtml(n) {
+  var items = [
+    "Pre-test: 20 câu",
+    "Post-test: 10 câu Vận dụng",
+    "HĐ1–HĐ3 tương tác",
+    "HĐ4–HĐ6 post-test",
+    "Clip HĐ7 bài tập về nhà"
+  ];
+  if (n === 4) { items.push("Clip HĐ8 bài tập về nhà"); }
+  var out = "<ul>";
+  items.forEach(function (it) { out += "<li>" + it + "</li>"; });
+  return out + "</ul>";
+}
+
+function linksHtml(n) {
+  var base = "https://ntthanh-bmu.github.io/";
+  var out = "<ul class=\"links\">";
+  out += "<li><a href=\"" + base + "hoat-dong-tuong-tac-bai-" + n + "/\">Hoạt động tương tác (HĐ1–HĐ3)</a></li>";
+  out += "<li><a href=\"" + base + "hoat-dong-post-test-bai-" + n + "/\">Hoạt động post-test (HĐ4–HĐ6)</a></li>";
+  out += "<li><a href=\"" + base + "hoat-dong-clip-bai-" + n + "/\">Clip bài tập về nhà (HĐ7)</a></li>";
+  if (n === 4) {
+    out += "<li><a href=\"" + base + "hoat-dong-clip-bai-4-hd8/\">Clip bài tập về nhà (HĐ8)</a></li>";
+  }
+  return out + "</ul>";
+}
+
+function showStation(n) {
+  var st = STATIONS[n - 1];
+  var panel = document.getElementById("detail");
+  panel.innerHTML =
+    "<h2>Chặng " + st.n + ": " + st.name + "</h2>" +
+    "<p class=\"meta\"><strong>Thời lượng:</strong> " + st.periods + "</p>" +
+    "<p class=\"meta\"><strong>Chuẩn đầu ra:</strong> " + st.clos + "</p>" +
+    "<p class=\"meta\"><strong>Điểm nhấn:</strong> " + st.highlight + "</p>" +
+    "<p class=\"meta\"><strong>Hoạt động của chặng:</strong></p>" +
+    activitiesHtml(st.n) +
+    "<p class=\"meta\"><strong>Liên kết:</strong></p>" +
+    linksHtml(st.n);
+  var buttons = document.querySelectorAll(".station");
+  buttons.forEach(function (b) {
+    b.setAttribute("aria-expanded", b.getAttribute("data-station") === String(n) ? "true" : "false");
+  });
+}
+
+document.querySelectorAll(".station").forEach(function (b) {
+  b.addEventListener("click", function () { showStation(Number(b.getAttribute("data-station"))); });
+});
+
+// Show the first station on load, so the detail panel is never an empty prompt.
+showStation(1);
+</script>
+</body>
+</html>
