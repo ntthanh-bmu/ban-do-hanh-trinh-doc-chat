@@ -121,7 +121,7 @@
 
 <script>
 var STATIONS = [
-  { n: 1, name: "Đại cương về độc chất", periods: "3,5 tiết", clos: "CĐRHP1, 2, 3",
+  { n: 1, name: "Đại cương về độc chất", periods: "3,5 tiết", clos: "CĐRHP1",
     highlight: "Nắm khung độc động học (hấp thu, phân bố, chuyển hóa, thải trừ) và cách phân loại chất độc." },
   { n: 2, name: "Phương pháp phân tích chất độc", periods: "4 tiết", clos: "CĐRHP1, 2",
     highlight: "Các giai đoạn phân tích và phương pháp phân lập chất độc vô cơ, hữu cơ." },
@@ -141,7 +141,7 @@ var STATIONS = [
 
 function activitiesHtml(n) {
   var items = [
-    "Pre-test: 20 câu",
+    n === 2 ? "Pre-test: 10 câu" : "Pre-test: 20 câu",
     "Post-test: 10 câu Vận dụng",
     "HĐ1–HĐ3 tương tác",
     "HĐ4–HĐ6 post-test",
